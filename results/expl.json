@@ -1,0 +1,121 @@
+{
+ "patient": {
+  "idx": 183,
+  "prob": 0.7504753470420837,
+  "base": -0.7622556090354919,
+  "vals": {
+   "ejection_fraction": 38.0,
+   "serum_creatinine": 2.5,
+   "sex": 1.0
+  },
+  "contrib": {
+   "ejection_fraction": 0.26498299837112427,
+   "serum_creatinine": 1.716300129890442,
+   "sex": -0.11787845194339752
+  },
+  "y": 1
+ },
+ "rules": [
+  {
+   "rule": "High serum_creatinine AND Low ejection_fraction AND Low sex",
+   "cov": 0.04814700024662921,
+   "risk": 0.44129519440726883
+  },
+  {
+   "rule": "High serum_creatinine AND Low ejection_fraction AND High sex",
+   "cov": 0.10280605998320552,
+   "risk": 0.4112346852307481
+  },
+  {
+   "rule": "High serum_creatinine AND High ejection_fraction AND Low sex",
+   "cov": 0.10519344913843927,
+   "risk": 0.3593179184506014
+  },
+  {
+   "rule": "High serum_creatinine AND High ejection_fraction AND High sex",
+   "cov": 0.1851776721929871,
+   "risk": 0.35122623325119107
+  },
+  {
+   "rule": "Low serum_creatinine AND Low ejection_fraction AND High sex",
+   "cov": 0.1201432822339676,
+   "risk": 0.33571151933185567
+  },
+  {
+   "rule": "Low serum_creatinine AND Low ejection_fraction AND Low sex",
+   "cov": 0.06054573009985484,
+   "risk": 0.3019501344971808
+  },
+  {
+   "rule": "Low serum_creatinine AND High ejection_fraction AND High sex",
+   "cov": 0.24056714224794234,
+   "risk": 0.2560411569748766
+  },
+  {
+   "rule": "Low serum_creatinine AND High ejection_fraction AND Low sex",
+   "cov": 0.1374196638569741,
+   "risk": 0.2478682629795918
+  }
+ ],
+ "hf_names": [
+  "serum_creatinine",
+  "ejection_fraction",
+  "sex"
+ ],
+ "sel": {
+  "HF": [
+   "ejection_fraction",
+   "serum_creatinine",
+   "sex"
+  ],
+  "UCI": [
+   "cp",
+   "chol",
+   "exang",
+   "oldpeak",
+   "thal"
+  ],
+  "FRAM": [
+   "age",
+   "cigsPerDay",
+   "prevalentHyp"
+  ]
+ },
+ "anfis_in": {
+  "HF": [
+   "serum_creatinine",
+   "ejection_fraction",
+   "sex"
+  ],
+  "UCI": [
+   "cp",
+   "chol",
+   "oldpeak",
+   "exang"
+  ],
+  "FRAM": [
+   "age",
+   "cigsPerDay",
+   "prevalentHyp"
+  ]
+ },
+ "shap": {
+  "HF": {
+   "ejection_fraction": 0.721275269985199,
+   "serum_creatinine": 0.7302687168121338,
+   "sex": 0.13559094071388245
+  },
+  "UCI": {
+   "cp": 0.9664061665534973,
+   "chol": 0.5154343247413635,
+   "exang": 0.5071130990982056,
+   "oldpeak": 0.526458203792572,
+   "thal": 0.38136500120162964
+  },
+  "FRAM": {
+   "age": 0.6089138984680176,
+   "cigsPerDay": 0.3377036452293396,
+   "prevalentHyp": 0.30881837010383606
+  }
+ }
+}
