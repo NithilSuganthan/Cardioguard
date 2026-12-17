@@ -10,4 +10,11 @@ python analyze.py HF
 python analyze.py UCI
 python analyze.py FRAM
 python analyze.py LOSO
+python stability.py HF 30
+python stability.py UCI 30
+python stability.py FRAM 30
+python stability_analyze.py
+for d in HF UCI; do python paired_tests.py $d 2000; done
+python paired_tests.py FRAM 1000
+python paired_holm.py
 python figs.py                             # figures 2-4 and explanation outputs

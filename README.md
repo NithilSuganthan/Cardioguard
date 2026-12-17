@@ -1,6 +1,6 @@
 # Explainable cardiovascular risk prediction: GA + XGBoost + SHAP + ANFIS
 
-Code accompanying the manuscript *"Explainable cardiovascular risk prediction with a genetic algorithm, XGBoost, SHAP and ANFIS pipeline: a three-cohort evaluation"*.
+Code accompanying the manuscript *"Genetic-algorithm parsimony reduces explanation stability without improving accuracy in cardiovascular risk prediction across three cohorts"*.
 
 The pipeline combines genetic-algorithm (GA) feature selection, XGBoost, exact TreeSHAP attribution and a first-order Sugeno ANFIS (implemented in NumPy), and is evaluated with **nested, repeated cross-validation** on three public cohorts: heart failure (n=299), UCI heart disease (n=920, four hospitals) and Framingham (n=4,238). All data-dependent steps (imputation, scaling, GA selection, model fitting, stacking) are confined to the training folds.
 
@@ -14,6 +14,8 @@ The pipeline combines genetic-algorithm (GA) feature selection, XGBoost, exact T
 
 The combined pipeline did **not** outperform plain XGBoost; see the paper and `results/Supplementary_Table_S1_full_metrics.csv`.
 
+**Stability (exploratory, 30 bootstrap resamples per cohort):** GA-selected models (about 5 variables) had less stable SHAP rankings (Kendall's τ 0.45-0.58) than models using all variables (0.66-0.77); see `results/stability.json`.
+
 ## Repository layout
 
 ```
@@ -21,7 +23,10 @@ src/config.py     paths
 src/lib.py        data loading, preprocessing, ANFIS, genetic algorithm
 src/run.py        nested CV and leave-one-hospital-out experiments (resumable)
 src/analyze.py    metrics, bootstrap CIs, paired comparisons
-src/figs.py       SHAP explanations, ANFIS rules, figures 2-4
+src/stability.py  bootstrap resampling for explanation/subset stability
+src/stability_analyze.py  stability metrics (Kendall's tau, Jaccard, Nogueira)
+src/paired_tests.py, paired_holm.py  paired bootstrap tests with Holm correction
+src/figs.py       SHAP explanations, ANFIS rules, figures 1-5 (600 dpi PNG + PDF)
 tests/            unit tests
 results/          summary.json, expl.json, out-of-fold predictions, figures
 data/             put the downloaded datasets here (see data/README.md)

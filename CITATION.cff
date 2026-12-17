@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the associated article."
-title: "Explainable cardiovascular risk prediction with a genetic algorithm, XGBoost, SHAP and ANFIS pipeline: code"
+title: "Genetic-algorithm parsimony and explanation stability in cardiovascular risk prediction: analysis code"
 authors:
   - family-names: "Suganthan R"
     given-names: "Nithil"
   - family-names: "Muddassir AW"
     given-names: "Jamal"
-  - family-names: "R"
-    given-names: "Kavitha"
+  - family-names: "Kavitha"
+    given-names: "R."
 license: MIT
-repository-code: "https://github.com/REPLACE-WITH-USERNAME/cardioguard-explainable-risk"
+repository-code: "https://github.com/NithilSuganthan/Cardioguard"
